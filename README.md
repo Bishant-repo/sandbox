@@ -1,26 +1,34 @@
-# KINETIC — Tactile Static HTML5 Arcade
+# KINETIC — 12-Game Interactive Static HTML5 Arcade
 
 **Developed by Bishant**
 
-A zero-dependency, 100% static HTML/CSS/JS arcade featuring four playable HTML5 Canvas games with procedural Web Audio sound effects, light/dark themes, medals, arcade ranks, and local high-score persistence.
+A zero-dependency, 100% static HTML, CSS, and Vanilla JS arcade featuring **12 playable HTML5 Canvas games** across Board Classics, Action, Sports, and Puzzles, complete with procedural Web Audio sound effects, 3D hover cards, celebratory confetti, Theater Mode, Light/Dark themes, medals, and local progress persistence.
 
-## Games Included
+## 12 Included Games
 
-1. **Stack** — 1-tap isometric precision tower with sheared physics debris, perfect-snap combos, and slab regrow bonuses.
-2. **Orbit** — Dual-ring reflex flow dodger with instant lane snaps, amber pip chains, and escalating flow multipliers.
-3. **Ricochet** — Aim-and-release ball-chain brick breaker with reflection preview, `+1` orb pickups, and fast-forward.
-4. **GridFit** — 8×8 polyomino line-blaster with drag-and-drop or click placement, ghost clear previews, and cross-clear streaks.
+### Board & Table Classics
+- **Chess** — Full legal 8×8 Chess vs 2-ply tactical AI or 2-Player Local pass-and-play.
+- **Ludo** — 4-House Royal Ludo (Red vs Green, Yellow & Blue AI) with animated dice, safe stars, and captures.
+- **Carrom** — Elastic 2D striker physics with baseline positioning, slingshot aim, White/Black coins, and the Red Queen.
 
-## Files
+### Action & Reflex
+- **Fruit Ninja** — Dojo blade-slicing arcade with luminous slash ribbons, tumbling fruit halves, juice splats, and Blitz combos.
+- **Temple Run** — 3D perspective 3-lane endless stone temple runner with jump, slide, pillars, torches, and gold coins.
+- **Stack** — 2.5D isometric timing tower with sheared overhang debris and slab-regrowing streaks.
+- **Orbit** — Dual-ring reflex dodger with instant track flips and escalating Flow multipliers.
 
-- `index.html` — Semantic entry point with SEO metadata and top attribution
-- `styles.css` — Responsive warm-industrial design system (Light & Dark themes)
-- `app.js` — Game engine, procedural Web Audio synth, persistence, and all 4 games
+### Sports & Aim
+- **Tennis** — 3D perspective grass court rally match vs CPU with angled power forehands.
+- **Archery** — Wind-adjusted sunlit recurve range with live drift indicator, tension bow draw, and moving targets.
 
-## Deploying to AWS Sandbox
+### Puzzle & Shoot
+- **Bubble Shooter** — Hexagonal grid match-3 shooter with wall bounce aim, bubble swap, and floating avalanche drops.
+- **Ricochet** — Steel ball-chain brick breaker with `+1` orb pickups and fast-forward.
+- **GridFit** — 8×8 polyomino line-blaster with drag/click placement and row+column cross-clears.
 
-Because this site is 100% static (no build step, no Node server, no backend required), it can be hosted directly on AWS:
+## Static Hosting on AWS Sandbox
 
-- **AWS Amplify Hosting**: Connect this GitHub repository (`Bishant-repo/sandbox`), select the `main` branch, and deploy with default static settings (no build command needed).
-- **Amazon S3 Static Website + CloudFront**: Upload `index.html`, `styles.css`, and `app.js` to an S3 bucket and set `index.html` as the index document.
-- **EC2 / Nginx / Apache**: Clone the repo directly into `/var/www/html` or serve with any static file server.
+Zero build step required — deploy directly to:
+- **AWS Amplify Hosting** (connect `Bishant-repo/sandbox` `main` branch with default static settings)
+- **Amazon S3 Static Website + CloudFront** (upload `index.html`, `styles.css`, and `js/`)
+- **EC2 / Nginx / Apache** (clone directly into web root)

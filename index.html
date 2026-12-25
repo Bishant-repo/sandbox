@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KINETIC — Tactile Static HTML Arcade</title>
-  <meta name="description" content="Play four handcrafted, hyper-addictive static HTML5 arcade games with zero downloads: Stack, Orbit, Ricochet, and GridFit. Instant play, tactile audio, and personal best tracking." />
+  <title>KINETIC — 12-Game Interactive Static HTML5 Arcade | Developed by Bishant</title>
+  <meta name="description" content="Play 12 handcrafted interactive HTML5 arcade, board, sports, and action games — Chess, Ludo, Carrom, Bubble Shooter, Tennis, Fruit Ninja, Archery, Temple Run, Stack, Orbit, Ricochet, and GridFit. Developed by Bishant." />
   <meta name="theme-color" content="#F4F1EA" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23DF4728'/%3E%3Crect x='7' y='19' width='18' height='5' rx='1' fill='%23F4F1EA'/%3E%3Crect x='10' y='12' width='14' height='5' rx='1' fill='%23F4F1EA' opacity='.85'/%3E%3Crect x='8' y='5' width='11' height='5' rx='1' fill='%23F4F1EA' opacity='.7'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,11 +14,12 @@
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
   <div class="top-credit-bar">
     <div class="top-credit-inner">
       <span class="credit-text">Developed by <strong>Bishant</strong></span>
-      <span class="credit-meta">AWS Sandbox Ready &middot; Zero-Dependency Static Arcade</span>
+      <span class="credit-meta">12 Playable HTML5 Games &middot; AWS Sandbox Ready</span>
     </div>
   </div>
 
@@ -30,23 +31,10 @@
         <span class="brand-tag">BY BISHANT</span>
       </a>
 
-      <nav class="game-switcher" aria-label="Game selection">
-        <button type="button" id="nav-stack" class="switcher-btn active" data-game="stack">
-          <span class="switcher-index">01</span>
-          <span>Stack</span>
-        </button>
-        <button type="button" id="nav-orbit" class="switcher-btn" data-game="orbit">
-          <span class="switcher-index">02</span>
-          <span>Orbit</span>
-        </button>
-        <button type="button" id="nav-ricochet" class="switcher-btn" data-game="ricochet">
-          <span class="switcher-index">03</span>
-          <span>Ricochet</span>
-        </button>
-        <button type="button" id="nav-gridfit" class="switcher-btn" data-game="gridfit">
-          <span class="switcher-index">04</span>
-          <span>GridFit</span>
-        </button>
+      <nav class="header-nav" aria-label="Primary sections">
+        <a href="#stage-anchor" class="nav-link active">Play Stage</a>
+        <a href="#library-anchor" class="nav-link">All 12 Games</a>
+        <a href="#missions-anchor" class="nav-link">Missions</a>
       </nav>
 
       <div class="header-controls">
@@ -90,16 +78,24 @@
   </header>
 
   <main id="top" class="main-shell">
-    <section class="stage-section" aria-label="Active arcade stage">
+    <!-- Quick Horizontal Cartridge Bar -->
+    <div class="quick-strip-wrap" aria-label="Quick switch games">
+      <div class="quick-strip" id="quick-strip"></div>
+    </div>
+
+    <!-- Active Interactive Play Stage -->
+    <section id="stage-anchor" class="stage-section" aria-label="Active arcade stage">
       <div class="stage-column">
         <div class="stage-topbar">
           <div class="stage-title-group">
-            <h1 id="active-game-title">Stack</h1>
-            <p id="active-game-subtitle" class="stage-subtitle">Drop each moving slab with razor timing. Chain perfects to widen your deck.</p>
+            <div class="stage-kicker" id="active-game-category">ACTION &amp; REFLEX</div>
+            <h1 id="active-game-title">Fruit Ninja</h1>
+            <p id="active-game-subtitle" class="stage-subtitle">Swipe across flying fruits to slice combos. Avoid spiked bombs.</p>
           </div>
+
           <div class="hud-readouts" aria-live="polite">
             <div class="hud-stat">
-              <span class="hud-label">SCORE</span>
+              <span class="hud-label" id="hud-score-label">SCORE</span>
               <span class="hud-value" id="hud-score">0</span>
             </div>
             <div class="hud-stat">
@@ -107,21 +103,22 @@
               <span class="hud-value" id="hud-best">0</span>
             </div>
             <div class="hud-stat" id="hud-extra-wrap">
-              <span class="hud-label" id="hud-extra-label">STREAK</span>
+              <span class="hud-label" id="hud-extra-label">COMBO</span>
               <span class="hud-value accent" id="hud-extra-value">0</span>
             </div>
           </div>
         </div>
 
-        <div class="cabinet-bezel">
+        <div class="cabinet-bezel" id="cabinet-bezel">
           <div class="stage-viewport" id="stage-viewport">
-            <canvas id="game-canvas" aria-label="Arcade game board"></canvas>
+            <canvas id="game-canvas" aria-label="Interactive arcade game canvas"></canvas>
 
             <div class="stage-overlay" id="stage-overlay" data-mode="ready">
               <div class="overlay-card">
-                <div class="overlay-eyebrow" id="overlay-eyebrow">GAME 01 / PRECISION TIMING</div>
-                <h2 class="overlay-title" id="overlay-title">STACK</h2>
-                <p class="overlay-desc" id="overlay-desc">Tap, click, or press Space to drop the slab. Align perfectly to build combo multiplier and recover lost width.</p>
+                <div class="overlay-art" id="overlay-art" aria-hidden="true"></div>
+                <div class="overlay-eyebrow" id="overlay-eyebrow">GAME 01 / BLADE ARCADE</div>
+                <h2 class="overlay-title" id="overlay-title">FRUIT NINJA</h2>
+                <p class="overlay-desc" id="overlay-desc">Swipe across the screen to slice fruit arcs into clean halves. Chain 3+ slices in one swipe for blitz bonuses.</p>
                 <div class="overlay-summary" id="overlay-summary" hidden>
                   <div class="summary-metric">
                     <span class="summary-label">RUN SCORE</span>
@@ -140,21 +137,25 @@
                   <button type="button" id="btn-play" class="btn-primary">PLAY NOW</button>
                   <button type="button" id="btn-next-game" class="btn-secondary" hidden>NEXT GAME</button>
                 </div>
-                <div class="overlay-hint" id="overlay-hint">Press SPACE or click anywhere to start</div>
+                <div class="overlay-hint" id="overlay-hint">Press SPACE or click Play Now</div>
               </div>
             </div>
 
-            <button type="button" id="btn-fast-forward" class="fast-forward-btn" hidden aria-label="Recall balls fast">
-              FAST FORWARD &raquo;
-            </button>
+            <!-- Contextual In-Game Floating Controls -->
+            <div class="stage-floating-tools" id="stage-floating-tools">
+              <button type="button" id="btn-context-action" class="floating-pill-btn" hidden></button>
+              <button type="button" id="btn-fast-forward" class="floating-pill-btn" hidden>FAST FORWARD &raquo;</button>
+            </div>
           </div>
 
           <div class="stage-footer">
             <div class="controls-legend" id="controls-legend">
-              <span class="keycap">SPACE</span>
-              <span>or Click / Tap to drop</span>
+              <span>Drag / Swipe to slice fruits</span>
             </div>
             <div class="stage-footer-actions">
+              <button type="button" id="btn-theater" class="footer-action-btn" title="Toggle Theater Mode (F)">
+                <span class="keycap">F</span> Theater
+              </button>
               <button type="button" id="btn-restart" class="footer-action-btn" title="Restart current game (R)">
                 <span class="keycap">R</span> Restart
               </button>
@@ -163,75 +164,74 @@
         </div>
       </div>
 
-      <aside class="side-rail" aria-label="Arcade directory and challenges">
-        <div class="panel">
+      <!-- Right Sidebar: Live Profile, Missions & Up-Next Queue -->
+      <aside id="missions-anchor" class="side-rail" aria-label="Arcade progress and quick queue">
+        <div class="panel profile-panel">
           <div class="panel-header">
-            <h2>ARCADE CARTRIDGES</h2>
-            <span class="panel-meta">4 GAMES</span>
+            <h2>ARCADE PROGRESS</h2>
+            <span class="panel-meta" id="medals-earned">0 / 12 MEDALS</span>
           </div>
-          <div class="cartridge-list" id="cartridge-list">
-            <button type="button" class="cartridge-item active" data-game="stack" id="card-stack">
-              <div class="cartridge-head">
-                <span class="cartridge-num">01</span>
-                <span class="cartridge-name">Stack</span>
-                <span class="medal-badge" data-medal-for="stack">—</span>
-              </div>
-              <p class="cartridge-desc">Isometric precision tower. Chain perfect snaps to regrow slabs.</p>
-              <div class="cartridge-foot">
-                <span class="cartridge-tag">1-TAP TIMING</span>
-                <span class="cartridge-best">BEST <strong data-best-for="stack">0</strong></span>
-              </div>
-            </button>
-
-            <button type="button" class="cartridge-item" data-game="orbit" id="card-orbit">
-              <div class="cartridge-head">
-                <span class="cartridge-num">02</span>
-                <span class="cartridge-name">Orbit</span>
-                <span class="medal-badge" data-medal-for="orbit">—</span>
-              </div>
-              <p class="cartridge-desc">Snap between dual rings, chain golden pips, dodge radial gates.</p>
-              <div class="cartridge-foot">
-                <span class="cartridge-tag">FLOW REFLEX</span>
-                <span class="cartridge-best">BEST <strong data-best-for="orbit">0</strong></span>
-              </div>
-            </button>
-
-            <button type="button" class="cartridge-item" data-game="ricochet" id="card-ricochet">
-              <div class="cartridge-head">
-                <span class="cartridge-num">03</span>
-                <span class="cartridge-name">Ricochet</span>
-                <span class="medal-badge" data-medal-for="ricochet">—</span>
-              </div>
-              <p class="cartridge-desc">Aim steel volleys, grab +1 orbs, shatter descending blocks.</p>
-              <div class="cartridge-foot">
-                <span class="cartridge-tag">BALL CASCADE</span>
-                <span class="cartridge-best">BEST <strong data-best-for="ricochet">0</strong></span>
-              </div>
-            </button>
-
-            <button type="button" class="cartridge-item" data-game="gridfit" id="card-gridfit">
-              <div class="cartridge-head">
-                <span class="cartridge-num">04</span>
-                <span class="cartridge-name">GridFit</span>
-                <span class="medal-badge" data-medal-for="gridfit">—</span>
-              </div>
-              <p class="cartridge-desc">8&times;8 polyomino blaster. Cross-clear rows &amp; columns for combos.</p>
-              <div class="cartridge-foot">
-                <span class="cartridge-tag">SPATIAL PUZZLE</span>
-                <span class="cartridge-best">BEST <strong data-best-for="gridfit">0</strong></span>
-              </div>
-            </button>
+          <div class="xp-bar-wrap">
+            <div class="xp-meta">
+              <span class="xp-rank" id="panel-rank">ROOKIE</span>
+              <span class="xp-next" id="panel-next-rank">250 PTS TO REGULAR</span>
+            </div>
+            <div class="xp-track">
+              <div class="xp-fill" id="xp-fill" style="width: 4%"></div>
+            </div>
+          </div>
+          <div class="quick-stats-row">
+            <div class="mini-stat">
+              <span class="mini-stat-val" id="stat-games-played">0</span>
+              <span class="mini-stat-lbl">RUNS</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val" id="stat-best-sum">0</span>
+              <span class="mini-stat-lbl">ARCADE PTS</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val" id="stat-missions-done">0/6</span>
+              <span class="mini-stat-lbl">MISSIONS</span>
+            </div>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
             <h2>SESSION MISSIONS</h2>
-            <span class="panel-meta" id="missions-progress">0 / 4</span>
+            <span class="panel-meta" id="missions-progress">0 / 6</span>
           </div>
           <ul class="mission-list" id="mission-list"></ul>
         </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>RANDOM CHALLENGE</h2>
+            <span class="panel-meta">1-CLICK</span>
+          </div>
+          <p class="panel-copy">Can't pick what to play next? Spin the arcade deck and jump straight into a random cartridge.</p>
+          <button type="button" id="btn-surprise" class="btn-secondary btn-full">SURPRISE ME</button>
+        </div>
       </aside>
+    </section>
+
+    <!-- Full 12-Game Visual Interactive Gallery -->
+    <section id="library-anchor" class="library-section" aria-label="All 12 arcade games">
+      <div class="library-header">
+        <div>
+          <h2 class="library-title">Arcade Library</h2>
+          <p class="library-subtitle">12 handcrafted games across Board Classics, Action, Sports, and Puzzles — instant play, zero downloads.</p>
+        </div>
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Filter games by category">
+          <button type="button" class="cat-tab active" data-category="all" role="tab" aria-selected="true">All <span class="cat-count">12</span></button>
+          <button type="button" class="cat-tab" data-category="board" role="tab" aria-selected="false">Board &amp; Table <span class="cat-count">3</span></button>
+          <button type="button" class="cat-tab" data-category="action" role="tab" aria-selected="false">Action &amp; Reflex <span class="cat-count">4</span></button>
+          <button type="button" class="cat-tab" data-category="sports" role="tab" aria-selected="false">Sports &amp; Aim <span class="cat-count">2</span></button>
+          <button type="button" class="cat-tab" data-category="puzzle" role="tab" aria-selected="false">Puzzle &amp; Shoot <span class="cat-count">3</span></button>
+        </div>
+      </div>
+
+      <div class="game-gallery" id="game-gallery"></div>
     </section>
   </main>
 
@@ -239,11 +239,15 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>KINETIC — 100% static HTML, CSS &amp; Vanilla JS. Progress stored locally in your browser.</span>
+      <span><strong>KINETIC Arcade</strong> &middot; Developed by <strong>Bishant</strong> &middot; 100% Static HTML, CSS &amp; Vanilla JS</span>
       <button type="button" id="btn-reset-data" class="text-link-btn">Reset Local Scores</button>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/games-arcade.js"></script>
+  <script src="js/games-action.js"></script>
+  <script src="js/games-board.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
