@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KINETIC — Tactile Static HTML Arcade</title>
+  <meta name="description" content="Play four handcrafted, hyper-addictive static HTML5 arcade games with zero downloads: Stack, Orbit, Ricochet, and GridFit. Instant play, tactile audio, and personal best tracking." />
+  <meta name="theme-color" content="#F4F1EA" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23DF4728'/%3E%3Crect x='7' y='19' width='18' height='5' rx='1' fill='%23F4F1EA'/%3E%3Crect x='10' y='12' width='14' height='5' rx='1' fill='%23F4F1EA' opacity='.85'/%3E%3Crect x='8' y='5' width='11' height='5' rx='1' fill='%23F4F1EA' opacity='.7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="top-credit-bar">
+    <div class="top-credit-inner">
+      <span class="credit-text">Developed by <strong>Bishant</strong></span>
+      <span class="credit-meta">AWS Sandbox Ready &middot; Zero-Dependency Static Arcade</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" id="brand-home" class="brand" aria-label="Kinetic Arcade Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">KINETIC</span>
+        <span class="brand-tag">BY BISHANT</span>
+      </a>
+
+      <nav class="game-switcher" aria-label="Game selection">
+        <button type="button" id="nav-stack" class="switcher-btn active" data-game="stack">
+          <span class="switcher-index">01</span>
+          <span>Stack</span>
+        </button>
+        <button type="button" id="nav-orbit" class="switcher-btn" data-game="orbit">
+          <span class="switcher-index">02</span>
+          <span>Orbit</span>
+        </button>
+        <button type="button" id="nav-ricochet" class="switcher-btn" data-game="ricochet">
+          <span class="switcher-index">03</span>
+          <span>Ricochet</span>
+        </button>
+        <button type="button" id="nav-gridfit" class="switcher-btn" data-game="gridfit">
+          <span class="switcher-index">04</span>
+          <span>GridFit</span>
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="rank-pill" id="rank-display" title="Your Arcade Rank">
+          <span class="rank-label" id="rank-name">ROOKIE</span>
+          <span class="rank-sep" aria-hidden="true">/</span>
+          <span class="rank-score" id="total-xp">0 PTS</span>
+        </div>
+
+        <button type="button" id="sound-toggle" class="icon-btn" aria-label="Toggle sound effects" aria-pressed="true" title="Toggle Audio">
+          <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle Theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-shell">
+    <section class="stage-section" aria-label="Active arcade stage">
+      <div class="stage-column">
+        <div class="stage-topbar">
+          <div class="stage-title-group">
+            <h1 id="active-game-title">Stack</h1>
+            <p id="active-game-subtitle" class="stage-subtitle">Drop each moving slab with razor timing. Chain perfects to widen your deck.</p>
+          </div>
+          <div class="hud-readouts" aria-live="polite">
+            <div class="hud-stat">
+              <span class="hud-label">SCORE</span>
+              <span class="hud-value" id="hud-score">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">BEST</span>
+              <span class="hud-value" id="hud-best">0</span>
+            </div>
+            <div class="hud-stat" id="hud-extra-wrap">
+              <span class="hud-label" id="hud-extra-label">STREAK</span>
+              <span class="hud-value accent" id="hud-extra-value">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-bezel">
+          <div class="stage-viewport" id="stage-viewport">
+            <canvas id="game-canvas" aria-label="Arcade game board"></canvas>
+
+            <div class="stage-overlay" id="stage-overlay" data-mode="ready">
+              <div class="overlay-card">
+                <div class="overlay-eyebrow" id="overlay-eyebrow">GAME 01 / PRECISION TIMING</div>
+                <h2 class="overlay-title" id="overlay-title">STACK</h2>
+                <p class="overlay-desc" id="overlay-desc">Tap, click, or press Space to drop the slab. Align perfectly to build combo multiplier and recover lost width.</p>
+                <div class="overlay-summary" id="overlay-summary" hidden>
+                  <div class="summary-metric">
+                    <span class="summary-label">RUN SCORE</span>
+                    <span class="summary-number" id="summary-score">0</span>
+                  </div>
+                  <div class="summary-metric">
+                    <span class="summary-label">PERSONAL BEST</span>
+                    <span class="summary-number" id="summary-best">0</span>
+                  </div>
+                  <div class="summary-metric">
+                    <span class="summary-label">MEDAL</span>
+                    <span class="summary-number" id="summary-medal">—</span>
+                  </div>
+                </div>
+                <div class="overlay-actions">
+                  <button type="button" id="btn-play" class="btn-primary">PLAY NOW</button>
+                  <button type="button" id="btn-next-game" class="btn-secondary" hidden>NEXT GAME</button>
+                </div>
+                <div class="overlay-hint" id="overlay-hint">Press SPACE or click anywhere to start</div>
+              </div>
+            </div>
+
+            <button type="button" id="btn-fast-forward" class="fast-forward-btn" hidden aria-label="Recall balls fast">
+              FAST FORWARD &raquo;
+            </button>
+          </div>
+
+          <div class="stage-footer">
+            <div class="controls-legend" id="controls-legend">
+              <span class="keycap">SPACE</span>
+              <span>or Click / Tap to drop</span>
+            </div>
+            <div class="stage-footer-actions">
+              <button type="button" id="btn-restart" class="footer-action-btn" title="Restart current game (R)">
+                <span class="keycap">R</span> Restart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-rail" aria-label="Arcade directory and challenges">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>ARCADE CARTRIDGES</h2>
+            <span class="panel-meta">4 GAMES</span>
+          </div>
+          <div class="cartridge-list" id="cartridge-list">
+            <button type="button" class="cartridge-item active" data-game="stack" id="card-stack">
+              <div class="cartridge-head">
+                <span class="cartridge-num">01</span>
+                <span class="cartridge-name">Stack</span>
+                <span class="medal-badge" data-medal-for="stack">—</span>
+              </div>
+              <p class="cartridge-desc">Isometric precision tower. Chain perfect snaps to regrow slabs.</p>
+              <div class="cartridge-foot">
+                <span class="cartridge-tag">1-TAP TIMING</span>
+                <span class="cartridge-best">BEST <strong data-best-for="stack">0</strong></span>
+              </div>
+            </button>
+
+            <button type="button" class="cartridge-item" data-game="orbit" id="card-orbit">
+              <div class="cartridge-head">
+                <span class="cartridge-num">02</span>
+                <span class="cartridge-name">Orbit</span>
+                <span class="medal-badge" data-medal-for="orbit">—</span>
+              </div>
+              <p class="cartridge-desc">Snap between dual rings, chain golden pips, dodge radial gates.</p>
+              <div class="cartridge-foot">
+                <span class="cartridge-tag">FLOW REFLEX</span>
+                <span class="cartridge-best">BEST <strong data-best-for="orbit">0</strong></span>
+              </div>
+            </button>
+
+            <button type="button" class="cartridge-item" data-game="ricochet" id="card-ricochet">
+              <div class="cartridge-head">
+                <span class="cartridge-num">03</span>
+                <span class="cartridge-name">Ricochet</span>
+                <span class="medal-badge" data-medal-for="ricochet">—</span>
+              </div>
+              <p class="cartridge-desc">Aim steel volleys, grab +1 orbs, shatter descending blocks.</p>
+              <div class="cartridge-foot">
+                <span class="cartridge-tag">BALL CASCADE</span>
+                <span class="cartridge-best">BEST <strong data-best-for="ricochet">0</strong></span>
+              </div>
+            </button>
+
+            <button type="button" class="cartridge-item" data-game="gridfit" id="card-gridfit">
+              <div class="cartridge-head">
+                <span class="cartridge-num">04</span>
+                <span class="cartridge-name">GridFit</span>
+                <span class="medal-badge" data-medal-for="gridfit">—</span>
+              </div>
+              <p class="cartridge-desc">8&times;8 polyomino blaster. Cross-clear rows &amp; columns for combos.</p>
+              <div class="cartridge-foot">
+                <span class="cartridge-tag">SPATIAL PUZZLE</span>
+                <span class="cartridge-best">BEST <strong data-best-for="gridfit">0</strong></span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>SESSION MISSIONS</h2>
+            <span class="panel-meta" id="missions-progress">0 / 4</span>
+          </div>
+          <ul class="mission-list" id="mission-list"></ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>KINETIC — 100% static HTML, CSS &amp; Vanilla JS. Progress stored locally in your browser.</span>
+      <button type="button" id="btn-reset-data" class="text-link-btn">Reset Local Scores</button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
